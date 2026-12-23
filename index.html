@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a12" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="MOTO DASH 14" />
+  <title>LEVEL 14: MOTO DASH — Kawasaki H2R</title>
+  <link rel="manifest" id="pwa-manifest" />
+  <style>
+    :root {
+      --bg: #07070f;
+      --panel: #111122;
+      --panel-2: #17172e;
+      --cyan: #00f5ff;
+      --pink: #ff2e93;
+      --lime: #39ff14;
+      --gold: #ffd700;
+      --text: #f3f6ff;
+      --muted: #8b95c9;
+      --border: rgba(0, 245, 255, 0.25);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top, #171033 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(10, 10, 24, 0.9);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+    }
+    .brand span.badge {
+      background: linear-gradient(135deg, var(--pink), var(--gold));
+      color: #090912;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--border); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(0,245,255,0.2), rgba(255,46,147,0.2));
+      color: var(--cyan);
+      border-color: var(--cyan);
+      box-shadow: 0 0 12px rgba(0,245,255,0.25);
+    }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .mini-btn {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mini-btn:hover { border-color: var(--gold); color: var(--gold); }
+    #install-btn { display: none; border-color: var(--lime); color: var(--lime); }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: rgba(17, 17, 34, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    h2 { font-size: 1.25rem; margin-bottom: 6px; letter-spacing: 0.5px; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+
+    /* GARAGE */
+    .garage-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .garage-grid { grid-template-columns: 1fr; } }
+
+    .bike-stage {
+      background: radial-gradient(circle at 50% 65%, rgba(0,245,255,0.14), #080814 70%);
+      border: 1px solid rgba(0,245,255,0.2);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+      overflow: hidden;
+    }
+    .bike-stage::after {
+      content: "KAWASAKI NINJA H2R";
+      position: absolute;
+      top: 12px; left: 14px;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: var(--cyan);
+      opacity: 0.8;
+    }
+    .stage-floor {
+      width: 90%;
+      height: 10px;
+      background: radial-gradient(ellipse at center, rgba(0,245,255,0.45), transparent 70%);
+      margin-top: -8px;
+    }
+
+    .control-group { margin-bottom: 14px; }
+    .control-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .swatch {
+      width: 34px; height: 34px;
+      border-radius: 8px;
+      border: 2px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: transform 0.12s, border-color 0.12s;
+    }
+    .swatch:hover { transform: scale(1.1); }
+    .swatch.active { border-color: #fff; box-shadow: 0 0 12px #fff; transform: scale(1.08); }
+    .swatch.rainbow { background: linear-gradient(135deg, #ff2e93, #ffd700, #39ff14, #00f5ff, #b026ff); }
+
+    .helmet-opts { display: flex; gap: 8px; flex-wrap: wrap; }
+    .opt-pill {
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-pill.active { border-color: var(--gold); color: var(--gold); background: rgba(255,215,0,0.1); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--cyan), var(--pink));
+      color: #07070f;
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .primary-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+
+    /* PLAY TAB */
+    .level-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .lvl-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 4px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-align: center;
+      position: relative;
+    }
+    .lvl-btn.active { border-color: var(--cyan); background: rgba(0,245,255,0.2); color: var(--cyan); }
+    .lvl-btn.beaten { border-color: var(--lime); color: var(--lime); }
+    .lvl-btn.locked { opacity: 0.35; cursor: not-allowed; }
+    .lvl-btn.finale { grid-column: span 2; background: linear-gradient(135deg, rgba(255,215,0,0.2), rgba(255,46,147,0.2)); border-color: var(--gold); color: var(--gold); }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .progress-wrap {
+      flex: 1;
+      min-width: 180px;
+      height: 14px;
+      background: #0a0a18;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--lime), var(--cyan), var(--pink));
+      transition: width 0.08s linear;
+    }
+    .progress-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 1px 3px #000;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      background: #070714;
+      touch-action: none;
+    }
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 8;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 7, 18, 0.8);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 10;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h3 { font-size: 1.8rem; margin-bottom: 6px; color: var(--gold); text-shadow: 0 0 14px rgba(255,215,0,0.45); }
+    .overlay p { max-width: 440px; color: var(--text); font-size: 0.92rem; margin-bottom: 14px; line-height: 1.45; }
+    .overlay .overlay-btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+
+    .controls-hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* TERMINAL */
+    .terminal-box {
+      background: #05080b;
+      border: 1px solid rgba(57, 255, 20, 0.4);
+      border-radius: 10px;
+      padding: 14px;
+      font-family: 'Courier New', monospace;
+      color: var(--lime);
+    }
+    .term-log {
+      min-height: 180px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+    }
+    .term-input-row { display: flex; gap: 8px; align-items: center; }
+    .term-input-row input {
+      flex: 1;
+      background: #0b1410;
+      border: 1px solid rgba(57,255,20,0.5);
+      color: var(--lime);
+      padding: 9px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    /* RECEIPT */
+    .receipt-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 760px) { .receipt-layout { grid-template-columns: 1fr; } }
+
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+    }
+    .food-chip {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: 0.12s;
+    }
+    .food-chip.selected {
+      border-color: var(--gold);
+      background: rgba(255,215,0,0.14);
+      color: var(--gold);
+    }
+
+    .receipt-paper {
+      background: #f9f6ee;
+      color: #111;
+      font-family: 'Courier New', monospace;
+      padding: 18px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      border-top: 6px dashed #ccc;
+      border-bottom: 6px dashed #ccc;
+    }
+    .receipt-paper h4 { text-align: center; font-size: 1.05rem; margin-bottom: 4px; }
+    .receipt-paper .r-meta { text-align: center; font-size: 0.76rem; color: #444; margin-bottom: 10px; }
+    .receipt-paper hr { border: none; border-top: 1px dashed #666; margin: 10px 0; }
+    .r-list { list-style: none; font-size: 0.86rem; line-height: 1.65; }
+    .r-list li { display: flex; justify-content: space-between; }
+    .r-total { display: flex; justify-content: space-between; font-weight: 900; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>🏍️ MOTO DASH</span>
+      <span class="badge">LVL 14</span>
+    </div>
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="garage">GARAGE</button>
+      <button class="tab-btn" data-tab="play">PLAY</button>
+      <button class="tab-btn" data-tab="terminal">TERMINAL</button>
+      <button class="tab-btn" data-tab="receipt">RECEIPT</button>
+    </nav>
+    <div class="header-actions">
+      <button class="mini-btn" id="music-btn">🔊 Beat: ON</button>
+      <button class="mini-btn" id="install-btn">📲 Install App</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- GARAGE TAB -->
+    <section id="tab-garage" class="tab-panel active">
+      <div class="card">
+        <h2>Pit Stop Garage — Custom Kawasaki Ninja H2R</h2>
+        <p class="sub">Every color and helmet you pick here carries straight into all 14 levels.</p>
+        <div class="garage-grid">
+          <div class="bike-stage">
+            <svg id="h2r-svg" viewBox="0 0 360 190" width="100%" style="max-width:440px;">
+              <polygon id="svg-flame" points="48,118 8,108 26,120 4,132 48,128" fill="#00f5ff" opacity="0.85" />
+              <g id="svg-wheels">
+                <circle cx="95" cy="135" r="34" fill="#14141d" stroke="#2f3247" stroke-width="6" />
+                <circle id="svg-rim-rear" cx="95" cy="135" r="24" fill="none" stroke="#00f5ff" stroke-width="4" />
+                <circle cx="95" cy="135" r="7" fill="#3b405a" />
+
+                <circle cx="268" cy="135" r="34" fill="#14141d" stroke="#2f3247" stroke-width="6" />
+                <circle id="svg-rim-front" cx="268" cy="135" r="24" fill="none" stroke="#00f5ff" stroke-width="4" />
+                <circle cx="268" cy="135" r="7" fill="#3b405a" />
+              </g>
+              <path d="M95,135 L155,126 L160,115 L100,122 Z" fill="#2a2d3e" />
+              <path d="M46,118 L128,116 L132,126 L46,128 Z" fill="#464b61" stroke="#1b1d29" stroke-width="1.5" />
+              <path id="svg-frame" d="M138,112 L162,88 L195,94 L218,74 L172,118 Z M162,88 L172,118 M195,94 L172,118" fill="none" stroke="#39ff14" stroke-width="4.5" stroke-linejoin="round" />
+              <path id="svg-body" d="M72,88 L126,80 L168,72 L212,68 L256,82 L292,98 L266,114 L232,112 L215,128 L158,124 L132,98 Z" fill="#181b28" stroke="#05060a" stroke-width="2" />
+              <path id="svg-wing" d="M236,88 L272,78 L280,86 L246,96 Z" fill="#39ff14" />
+              <path d="M212,68 L244,48 L256,70 L246,82 Z" fill="rgba(0,245,255,0.45)" stroke="#9ffcff" stroke-width="1.5" />
+              <polygon points="282,92 296,98 282,104" fill="#00f5ff" />
+              <path d="M142,84 L165,54 L208,58 L206,72 L168,76 Z" fill="#1e2030" />
+              <path d="M206,62 L238,76" stroke="#1e2030" stroke-width="8" stroke-linecap="round" />
+              <g id="svg-helmet" transform="translate(178, 30)">
+                <circle cx="16" cy="16" r="14" fill="#00f5ff" />
+                <path d="M18,10 L30,12 L28,21 L18,20 Z" fill="#0a0a14" />
+              </g>
+            </svg>
+            <div class="stage-floor"></div>
+          </div>
+
+          <div>
+            <div class="control-group">
+              <label>Body Paint</label>
+              <div class="swatches" id="body-swatches"></div>
+            </div>
+            <div class="control-group">
+              <label>Trellis Frame & Winglet</label>
+              <div class="swatches" id="frame-swatches"></div>
+            </div>
+            <div class="control-group">
+              <label>Rim Glow</label>
+              <div class="swatches" id="rim-swatches"></div>
+            </div>
+            <div class="control-group">
+              <label>Exhaust Flame / GD Trail</label>
+              <div class="swatches" id="flame-swatches"></div>
+            </div>
+            <div class="control-group">
+              <label>Rider Helmet</label>
+              <div class="helmet-opts" id="helmet-opts">
+                <button class="opt-pill active" data-helmet="aero">Aero Race</button>
+                <button class="opt-pill" data-helmet="gd">GD Cube</button>
+                <button class="opt-pill" data-helmet="gold">Gold Crown</button>
+              </div>
+            </div>
+            <button class="primary-btn" id="race-now-btn">LAUNCH TO TRACK →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLAY TAB -->
+    <section id="tab-play" class="tab-panel">
+      <div class="card">
+        <div class="level-strip" id="level-strip"></div>
+
+        <div class="hud-row">
+          <div id="hud-level" style="color:var(--cyan);">LVL 1</div>
+          <div id="hud-attempt" style="color:var(--pink);">ATTEMPT #1</div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+            <div class="progress-label" id="progress-label">0%</div>
+          </div>
+          <div id="hud-fuel" style="color:var(--lime);">FUEL: 100%</div>
+          <div id="hud-snacks" style="color:var(--gold);">SNACKS: 0</div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="gameCanvas" width="960" height="480"></canvas>
+          <div class="overlay" id="game-overlay">
+            <h3 id="ov-title">LEVEL 1 — READY?</h3>
+            <p id="ov-desc">Jump spiked neon barriers, tap mid-air on glowing <strong>Jump Orbs</strong>, ride floating blocks, and grab your 7 favorite foods to keep your fuel up!</p>
+            <div class="overlay-btns">
+              <button class="primary-btn" style="width:auto;padding:12px 26px;" id="ov-start-btn">START RUN</button>
+              <button class="mini-btn" style="padding:12px 18px;display:none;" id="ov-next-btn">NEXT LEVEL →</button>
+            </div>
+          </div>
+        </div>
+        <div class="controls-hint">
+          Controls: <strong>SPACE / ↑ / W</strong> or <strong>TAP / CLICK</strong> to Jump (and tap again near yellow/cyan Orbs!). Demon-tier physics scale from Level 11–14.
+        </div>
+      </div>
+    </section>
+
+    <!-- TERMINAL TAB -->
+    <section id="tab-terminal" class="tab-panel">
+      <div class="card">
+        <h2>Secret Cheat Code Terminal</h2>
+        <p class="sub">Try typing hidden codes to unlock bonuses, easter eggs, or all 14 levels.</p>
+        <div class="terminal-box">
+          <div class="term-log" id="term-log">> MTO-DASH OS v14.1 (DEMON EDITION) ready.
+> Type HELP for a hint or enter a secret code below...</div>
+          <div class="term-input-row">
+            <span>&gt;</span>
+            <input type="text" id="term-input" placeholder="Enter code (e.g. BIRTHDAY14)..." autocomplete="off" />
+            <button class="mini-btn" id="term-send" style="border-color:var(--lime);color:var(--lime);">RUN</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECEIPT TAB -->
+    <section id="tab-receipt" class="tab-panel">
+      <div class="card">
+        <h2>Birthday Feast Order Receipt</h2>
+        <p class="sub">Tap the foods you want for your 14th birthday feast, then copy or screenshot your VIP voucher.</p>
+        <div class="receipt-layout">
+          <div>
+            <div class="food-grid" id="food-grid"></div>
+            <button class="primary-btn" id="copy-receipt-btn" style="margin-top:14px;">COPY RECEIPT TEXT</button>
+          </div>
+          <div class="receipt-paper" id="receipt-paper">
+            <h4>*** MOTO DASH VIP ***</h4>
+            <div class="r-meta">LEVEL 14 BIRTHDAY FEAST<br/>ORDER #14-H2R</div>
+            <hr />
+            <ul class="r-list" id="receipt-items"></ul>
+            <hr />
+            <div class="r-total"><span>TOTAL DUE:</span><span>$0.00 (BDAY)</span></div>
+            <div class="r-meta" style="margin-top:12px;">REDEEMABLE WITH YOUR SISTER<br/>KEEP THIS LINK FOREVER 🏍️</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- PWA MANIFEST (Installable App + Website) ----------
+    (function initPWA() {
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="32" fill="#07070f"/><text x="96" y="112" font-size="88" text-anchor="middle" fill="#00f5ff" font-family="sans-serif" font-weight="900">14</text></svg>`;
+      const iconUrl = "data:image/svg+xml;base64," + btoa(iconSvg);
+      const manifest = {
+        name: "LEVEL 14: MOTO DASH",
+        short_name: "MotoDash14",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#07070f",
+        theme_color: "#0a0a12",
+        icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+
+      let deferredPrompt;
+      const installBtn = document.getElementById("install-btn");
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installBtn.style.display = "inline-block";
+      });
+      installBtn.addEventListener("click", async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        installBtn.style.display = "none";
+      });
+    })();
+
+    // ---------- STATE & CONFIG ----------
+    const FOODS = [
+      { id: "burger", name: "Burger", emoji: "🍔" },
+      { id: "lasagna", name: "Lasagna", emoji: "🍝" },
+      { id: "pizza", name: "Pizza", emoji: "🍕" },
+      { id: "shawarma", name: "Shawarma", emoji: "🌯" },
+      { id: "sushi", name: "Sushi", emoji: "🍣" },
+      { id: "cola", name: "Coca-Cola", emoji: "🥤" },
+      { id: "fries", name: "Fries", emoji: "🍟" }
+    ];
+
+    const COLORS = ["#181b28", "#00f5ff", "#39ff14", "#ff2e93", "#ffd700", "#ff6b00", "#b026ff", "#ffffff", "#e11d48"];
+    const FLAME_COLORS = ["#00f5ff", "#ff2e93", "#39ff14", "#ffd700", "#ff6b00", "rainbow"];
+
+    const defaultState = {
+      bike: { body: "#181b28", frame: "#39ff14", rim: "#00f5ff", flame: "#00f5ff", helmet: "aero" },
+      unlockedLevel: 1,
+      beaten: [],
+      selectedFoods: FOODS.map(f => f.id),
+      fuelBoost: false,
+      rainbowTrail: false
+    };
+
+    let state = JSON.parse(localStorage.getItem("motodash14_state") || "null") || structuredClone(defaultState);
+    function saveState() { localStorage.setItem("motodash14_state", JSON.stringify(state)); }
+
+    // ---------- TABS ----------
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+        if (btn.dataset.tab === "play") renderLevelStrip();
+      });
+    });
+    document.getElementById("race-now-btn").addEventListener("click", () => {
+      document.querySelector('[data-tab="play"]').click();
+    });
+
+    // ---------- GARAGE ----------
+    function makeSwatches(containerId, list, key) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      list.forEach(c => {
+        const s = document.createElement("button");
+        s.className = "swatch" + (c === "rainbow" ? " rainbow" : "") + (state.bike[key] === c ? " active" : "");
+        if (c !== "rainbow") s.style.background = c;
+        s.onclick = () => {
+          state.bike[key] = c;
+          saveState();
+          el.querySelectorAll(".swatch").forEach(x => x.classList.remove("active"));
+          s.classList.add("active");
+          updateGaragePreview();
+        };
+        el.appendChild(s);
+      });
+    }
+
+    function updateGaragePreview() {
+      document.getElementById("svg-body").setAttribute("fill", state.bike.body);
+      document.getElementById("svg-frame").setAttribute("stroke", state.bike.frame);
+      document.getElementById("svg-wing").setAttribute("fill", state.bike.frame);
+      document.getElementById("svg-rim-rear").setAttribute("stroke", state.bike.rim);
+      document.getElementById("svg-rim-front").setAttribute("stroke", state.bike.rim);
+      const flameColor = state.bike.flame === "rainbow" ? "#ff2e93" : state.bike.flame;
+      document.getElementById("svg-flame").setAttribute("fill", flameColor);
+
+      const h = document.getElementById("svg-helmet");
+      if (state.bike.helmet === "gd") {
+        h.innerHTML = `<rect x="2" y="2" width="28" height="28" rx="4" fill="#39ff14" stroke="#0a0a14" stroke-width="2"/><rect x="8" y="9" width="6" height="6" fill="#0a0a14"/><rect x="18" y="9" width="6" height="6" fill="#0a0a14"/><rect x="8" y="20" width="16" height="4" fill="#0a0a14"/>`;
+      } else if (state.bike.helmet === "gold") {
+        h.innerHTML = `<circle cx="16" cy="17" r="13" fill="#ffd700"/><path d="M18,11 L29,13 L27,22 L18,21 Z" fill="#0a0a14"/><polygon points="5,8 9,0 16,6 23,0 27,8" fill="#ffd700" stroke="#a67c00" stroke-width="1"/>`;
+      } else {
+        h.innerHTML = `<circle cx="16" cy="16" r="14" fill="${state.bike.rim}"/><path d="M18,10 L30,12 L28,21 L18,20 Z" fill="#0a0a14"/>`;
+      }
+    }
+
+    makeSwatches("body-swatches", COLORS, "body");
+    makeSwatches("frame-swatches", COLORS, "frame");
+    makeSwatches("rim-swatches", COLORS, "rim");
+    makeSwatches("flame-swatches", FLAME_COLORS, "flame");
+    document.querySelectorAll("#helmet-opts .opt-pill").forEach(btn => {
+      if (btn.dataset.helmet === state.bike.helmet) btn.classList.add("active");
+      else btn.classList.remove("active");
+      btn.onclick = () => {
+        state.bike.helmet = btn.dataset.helmet;
+        saveState();
+        document.querySelectorAll("#helmet-opts .opt-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        updateGaragePreview();
+      };
+    });
+    updateGaragePreview();
+
+    // ---------- WEB AUDIO ----------
+    let audioCtx = null;
+    let musicOn = true;
+    let beatTimer = null;
+    let beatStep = 0;
+
+    function ensureAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function playTone(freq, type, dur, vol = 0.08) {
+      if (!audioCtx || !musicOn) return;
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = type;
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start();
+      o.stop(audioCtx.currentTime + dur);
+    }
+
+    function startBeat() {
+      if (beatTimer) return;
+      const notes = [110, 110, 130.8, 146.8, 110, 110, 164.8, 146.8];
+      beatTimer = setInterval(() => {
+        if (!musicOn || !playing) return;
+        const n = notes[beatStep % notes.length];
+        if (beatStep % 2 === 0) playTone(65, "sine", 0.12, 0.1);
+        playTone(n, "sawtooth", 0.09, 0.035);
+        beatStep++;
+      }, 60000 / 136 / 2);
+    }
+
+    document.getElementById("music-btn").onclick = (e) => {
+      musicOn = !musicOn;
+      e.target.textContent = musicOn ? "🔊 Beat: ON" : "🔇 Beat: OFF";
+    };
+
+    // ---------- GAME ENGINE (HARDER DEMON-TIER PHYSICS) ----------
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const GROUND = 395;
+
+    let currentLevel = 1;
+    let attempt = 1;
+    let playing = false;
+    let levelFinished = false;
+    let progress = 0;
+    let levelLength = 2800;
+    let distance = 0;
+    let speed = 6.2;
+    let gravity = 0.68;
+    let jumpImpulse = -13.0;
+    let fuelDrain = 0.045;
+    let fuel = 100;
+    let snacks = 0;
+    let shake = 0;
+    let confetti = [];
+    let particles = [];
+    let trail = [];
+    let obstacles = [];
+    let collectibles = [];
+    let orbs = [];
+
+    const player = { x: 170, y: GROUND, vy: 0, onGround: true, rot: 0 };
+
+    function renderLevelStrip() {
+      const strip = document.getElementById("level-strip");
+      strip.innerHTML = "";
+      for (let i = 1; i <= 14; i++) {
+        const b = document.createElement("button");
+        const locked = i > state.unlockedLevel;
+        const beaten = state.beaten.includes(i);
+        b.className = "lvl-btn" + (i === currentLevel ? " active" : "") + (beaten ? " beaten" : "") + (locked ? " locked" : "") + (i === 14 ? " finale" : "");
+        b.textContent = i === 14 ? "LVL 14 🎂" : `L${i}`;
+        b.onclick = () => {
+          if (locked) return;
+          currentLevel = i;
+          attempt = 1;
+          renderLevelStrip();
+          showReadyOverlay();
+        };
+        strip.appendChild(b);
+      }
+    }
+
+    function addSpikes(x, count) {
+      for (let k = 0; k < count; k++) {
+        obstacles.push({ type: "spike", x: x + k * 32, y: GROUND, w: 32, h: 44 });
+      }
+    }
+
+    function buildLevel(lvl) {
+      // Steeper Demon-tier curve on Levels 11-14
+      const ramp = lvl <= 10 ? (lvl - 1) * 0.5 : 5.0 + (lvl - 10) * 1.15;
+      speed = 6.1 + ramp;
+      gravity = 0.68 + Math.min(0.18, (lvl - 1) * 0.013);
+      jumpImpulse = -(13.0 + Math.min(2.2, (lvl - 1) * 0.16));
+      fuelDrain = 0.048 + (lvl - 1) * 0.0085;
+
+      levelLength = 2800 + (lvl - 1) * 340;
+      distance = 0;
+      progress = 0;
+      fuel = state.fuelBoost ? 140 : 100;
+      snacks = 0;
+      obstacles = [];
+      collectibles = [];
+      orbs = [];
+      particles = [];
+      trail = [];
+      confetti = [];
+      player.y = GROUND;
+      player.vy = 0;
+      player.onGround = true;
+      player.rot = 0;
+
+      const spacingBase = Math.max(165, 365 - lvl * 14);
+      let x = 560;
+      while (x < levelLength - 260) {
+        const r = Math.random();
+        if (lvl >= 11 && r < 0.24) {
+          // Triple-spike Demon hop
+          addSpikes(x, 3);
+          orbs.push({ x: x + 44, y: GROUND - 112, used: false });
+          x += spacingBase + 95;
+        } else if (lvl >= 5 && r < 0.52) {
+          // Double spike
+          addSpikes(x, 2);
+          x += spacingBase + 55;
+        } else if (r < 0.75) {
+          // Floating block + spike trap right after
+          obstacles.push({ type: "block", x, y: GROUND - 70, w: 115, h: 24 });
+          if (lvl >= 7) addSpikes(x + 150, 1);
+          x += spacingBase + 130;
+        } else {
+          // Orb chain combo
+          addSpikes(x, 1);
+          orbs.push({ x: x + 16, y: GROUND - 106, used: false });
+          if (lvl >= 9) {
+            addSpikes(x + 165, 2);
+            orbs.push({ x: x + 185, y: GROUND - 118, used: false });
+            x += spacingBase + 155;
+          } else {
+            x += spacingBase + 60;
+          }
+        }
+
+        // Risk/reward snack routing (fewer freebies on Demon levels)
+        if (Math.random() > lvl * 0.04) {
+          const f = FOODS[Math.floor(Math.random() * FOODS.length)];
+          collectibles.push({
+            x: x - 65,
+            y: GROUND - (Math.random() < 0.5 ? 52 : 122),
+            food: f,
+            golden: Math.random() < 0.16,
+            taken: false
+          });
+        }
+      }
+    }
+
+    function showReadyOverlay() {
+      playing = false;
+      levelFinished = false;
+      const tier = currentLevel >= 11 ? "DEMON TIER" : currentLevel >= 6 ? "HARD" : "STANDARD";
+      document.getElementById("hud-level").textContent = `LVL ${currentLevel} (${tier})`;
+      document.getElementById("hud-attempt").textContent = `ATTEMPT #${attempt}`;
+      document.getElementById("ov-title").textContent = currentLevel === 14 ? "LEVEL 14 — DEMON FINALE! 🎂" : `LEVEL ${currentLevel} — ${tier}`;
+      document.getElementById("ov-desc").textContent = currentLevel === 14
+        ? "Triple spikes, orb chains, and brutal fuel drain. Beat the final Ninja H2R run for your 14th birthday!"
+        : `Tighter spacing, faster fuel drain, and ${tier.toLowerCase()} geometry. Grab your 7 favorite foods to survive!`;
+      document.getElementById("ov-start-btn").textContent = "START RUN";
+      document.getElementById("ov-next-btn").style.display = "none";
+      document.getElementById("game-overlay").classList.remove("hidden");
+    }
+
+    function startRun() {
+      ensureAudio();
+      startBeat();
+      buildLevel(currentLevel);
+      playing = true;
+      levelFinished = false;
+      document.getElementById("game-overlay").classList.add("hidden");
+    }
+
+    function crash() {
+      playTone(115, "sawtooth", 0.25, 0.16);
+      shake = 14;
+      for (let i = 0; i < 22; i++) {
+        particles.push({
+          x: player.x, y: player.y - 24,
+          vx: (Math.random() - 0.5) * 12,
+          vy: (Math.random() - 0.8) * 11,
+          life: 28,
+          color: i % 2 === 0 ? state.bike.frame : "#ff2e93"
+        });
+      }
+      attempt++;
+      document.getElementById("hud-attempt").textContent = `ATTEMPT #${attempt}`;
+      buildLevel(currentLevel);
+    }
+
+    function winLevel() {
+      playing = false;
+      levelFinished = true;
+      if (!state.beaten.includes(currentLevel)) state.beaten.push(currentLevel);
+      if (currentLevel < 14 && state.unlockedLevel <= currentLevel) state.unlockedLevel = currentLevel + 1;
+      saveState();
+      renderLevelStrip();
+
+      for (let i = 0; i < 120; i++) {
+        confetti.push({
+          x: Math.random() * W, y: -Math.random() * 120,
+          vx: (Math.random() - 0.5) * 5, vy: 2 + Math.random() * 4,
+          c: ["#00f5ff", "#ff2e93", "#ffd700", "#39ff14"][i % 4],
+          s: 5 + Math.random() * 6
+        });
+      }
+
+      document.getElementById("ov-title").textContent = currentLevel === 14 ? "🎉 HAPPY 14TH BIRTHDAY!! 🎉" : `LEVEL ${currentLevel} CLEARED!`;
+      document.getElementById("ov-desc").textContent = currentLevel === 14
+        ? "Demon-tier Level 14 conquered! Go to RECEIPT to claim your birthday feast voucher."
+        : `Cleared in ${attempt} attempt(s) with ${snacks} snacks. Ready for Level ${currentLevel + 1}?`;
+      document.getElementById("ov-start-btn").textContent = "REPLAY";
+      const nextBtn = document.getElementById("ov-next-btn");
+      if (currentLevel < 14) {
+        nextBtn.style.display = "inline-block";
+        nextBtn.onclick = () => {
+          currentLevel++;
+          attempt = 1;
+          renderLevelStrip();
+          startRun();
+        };
+      } else {
+        nextBtn.style.display = "none";
+      }
+      document.getElementById("game-overlay").classList.remove("hidden");
+    }
+
+    function jumpAction() {
+      if (!playing) return;
+      ensureAudio();
+      for (const orb of orbs) {
+        const ox = orb.x - distance;
+        if (!orb.used && Math.hypot(ox - player.x, orb.y - (player.y - 24)) < 62) {
+          orb.used = true;
+          player.vy = jumpImpulse * 1.08;
+          player.onGround = false;
+          playTone(620, "triangle", 0.12, 0.12);
+          return;
+        }
+      }
+      if (player.onGround) {
+        player.vy = jumpImpulse;
+        player.onGround = false;
+        playTone(350, "square", 0.08, 0.06);
+      }
+    }
+
+    document.getElementById("ov-start-btn").onclick = startRun;
+    window.addEventListener("keydown", (e) => {
+      if (["Space", "ArrowUp", "KeyW"].includes(e.code) && document.getElementById("tab-play").classList.contains("active")) {
+        e.preventDefault();
+        jumpAction();
+      }
+    });
+    canvas.addEventListener("pointerdown", () => jumpAction());
+
+    function drawH2RCanvas(x, y, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+
+      const fc = (state.bike.flame === "rainbow" || state.rainbowTrail)
+        ? `hsl(${(Date.now() * 0.4) % 360}, 100%, 55%)`
+        : state.bike.flame;
+      ctx.fillStyle = fc;
+      ctx.beginPath();
+      ctx.moveTo(-36, -16);
+      ctx.lineTo(-58 - Math.random() * 14, -12);
+      ctx.lineTo(-36, -8);
+      ctx.fill();
+
+      [-24, 28].forEach(wx => {
+        ctx.fillStyle = "#11121a";
+        ctx.beginPath(); ctx.arc(wx, -13, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = state.bike.rim;
+        ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(wx, -13, 9, 0, Math.PI * 2); ctx.stroke();
+      });
+
+      ctx.strokeStyle = state.bike.frame;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(-12, -20); ctx.lineTo(6, -32); ctx.lineTo(18, -24); ctx.lineTo(-2, -18);
+      ctx.stroke();
+
+      ctx.fillStyle = state.bike.body;
+      ctx.beginPath();
+      ctx.moveTo(-28, -26); ctx.lineTo(-6, -34); ctx.lineTo(22, -32); ctx.lineTo(40, -22); ctx.lineTo(26, -16); ctx.lineTo(-14, -18);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = state.bike.frame;
+      ctx.beginPath(); ctx.moveTo(22, -26); ctx.lineTo(36, -30); ctx.lineTo(32, -22); ctx.fill();
+
+      if (state.bike.helmet === "gd") {
+        ctx.fillStyle = "#39ff14";
+        ctx.fillRect(-4, -54, 18, 18);
+        ctx.fillStyle = "#0a0a14";
+        ctx.fillRect(0, -49, 4, 4); ctx.fillRect(8, -49, 4, 4);
+      } else {
+        ctx.fillStyle = state.bike.helmet === "gold" ? "#ffd700" : state.bike.rim;
+        ctx.beginPath(); ctx.arc(5, -45, 9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0a0a14"; ctx.fillRect(6, -48, 8, 5);
+      }
+
+      ctx.restore();
+    }
+
+    function loop() {
+      ctx.save();
+      if (shake > 0) {
+        ctx.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
+        shake *= 0.85;
+      }
+
+      const pulse = Math.sin(Date.now() * 0.009) * 10;
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, `hsl(${(245 + currentLevel * 14) % 360}, 70%, ${10 + pulse * 0.2}%)`);
+      bgGrad.addColorStop(1, "#060612");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = "rgba(0, 245, 255, 0.1)";
+      ctx.lineWidth = 1;
+      const gxOff = -(distance * 0.5) % 60;
+      for (let x = gxOff; x < W; x += 60) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, GROUND); ctx.stroke();
+      }
+
+      ctx.fillStyle = "#0b0b1d";
+      ctx.fillRect(0, GROUND, W, H - GROUND);
+      ctx.strokeStyle = currentLevel >= 11 ? "#ff2e93" : "#00f5ff";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(0, GROUND); ctx.lineTo(W, GROUND); ctx.stroke();
+
+      if (playing) {
+        distance += speed;
+        progress = Math.min(100, (distance / levelLength) * 100);
+        fuel = Math.max(0, fuel - fuelDrain);
+
+        player.vy += gravity;
+        player.y += player.vy;
+        player.onGround = false;
+
+        if (player.y >= GROUND) {
+          player.y = GROUND;
+          player.vy = 0;
+          player.onGround = true;
+        }
+
+        trail.push({
+          x: player.x - 32,
+          y: player.y - 14,
+          c: (state.bike.flame === "rainbow" || state.rainbowTrail) ? `hsl(${(Date.now() * 0.5) % 360},100%,55%)` : state.bike.flame
+        });
+        if (trail.length > 26) trail.shift();
+
+        document.getElementById("progress-fill").style.width = progress + "%";
+        document.getElementById("progress-label").textContent = Math.floor(progress) + "%";
+        document.getElementById("hud-fuel").textContent = `FUEL: ${Math.ceil(fuel)}%`;
+        document.getElementById("hud-snacks").textContent = `SNACKS: ${snacks}`;
+
+        if (fuel <= 0) crash();
+        if (distance >= levelLength) winLevel();
+      }
+
+      trail.forEach((t, i) => {
+        ctx.fillStyle = t.c;
+        ctx.globalAlpha = i / trail.length * 0.65;
+        ctx.fillRect(t.x - (trail.length - i) * 3, t.y - 4, 8, 8);
+      });
+      ctx.globalAlpha = 1;
+
+      for (const orb of orbs) {
+        const ox = orb.x - distance;
+        if (ox < -40 || ox > W + 40 || orb.used) continue;
+        ctx.strokeStyle = "#ffd700";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.arc(ox, orb.y, 18, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = "rgba(255,215,0,0.28)";
+        ctx.fill();
+      }
+
+      for (const o of obstacles) {
+        const ox = o.x - distance;
+        if (ox < -120 || ox > W + 120) continue;
+        if (o.type === "spike") {
+          ctx.fillStyle = "#ff2e93";
+          ctx.strokeStyle = "#fff";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(ox, o.y);
+          ctx.lineTo(ox + o.w / 2, o.y - o.h);
+          ctx.lineTo(ox + o.w, o.y);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          // Slightly tighter Demon hitbox
+          if (playing && player.x + 17 > ox + 7 && player.x - 17 < ox + o.w - 7 && player.y > o.y - o.h + 11) {
+            crash();
+          }
+        } else {
+          ctx.fillStyle = "#191936";
+          ctx.strokeStyle = "#00f5ff";
+          ctx.lineWidth = 2.5;
+          ctx.fillRect(ox, o.y, o.w, o.h);
+          ctx.strokeRect(ox, o.y, o.w, o.h);
+
+          if (playing && player.x + 16 > ox && player.x - 16 < ox + o.w) {
+            if (player.vy >= 0 && player.y >= o.y && player.y - player.vy <= o.y + 12) {
+              player.y = o.y;
+              player.vy = 0;
+              player.onGround = true;
+            }
+          }
+        }
+      }
+
+      ctx.font = "22px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      for (const c of collectibles) {
+        if (c.taken) continue;
+        const cx = c.x - distance;
+        if (cx < -40 || cx > W + 40) continue;
+        ctx.fillStyle = c.golden ? "rgba(255,215,0,0.28)" : "rgba(0,245,255,0.2)";
+        ctx.strokeStyle = c.golden ? "#ffd700" : "#00f5ff";
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(cx, c.y, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillText(c.food.emoji, cx, c.y + 1);
+
+        if (playing && Math.hypot(cx - player.x, c.y - (player.y - 24)) < 38) {
+          c.taken = true;
+          snacks++;
+          fuel = Math.min(state.fuelBoost ? 140 : 100, fuel + (c.golden ? 26 : 15));
+          playTone(c.golden ? 880 : 620, "sine", 0.08, 0.08);
+        }
+      }
+
+      drawH2RCanvas(player.x, player.y, player.onGround ? 0 : Math.max(-0.35, Math.min(0.35, player.vy * 0.025)));
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx; p.y += p.vy; p.life--;
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, 6, 6);
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      confetti.forEach(c => {
+        c.x += c.vx; c.y += c.vy;
+        ctx.fillStyle = c.c;
+        ctx.fillRect(c.x, c.y, c.s, c.s);
+      });
+
+      ctx.restore();
+      requestAnimationFrame(loop);
+    }
+
+    renderLevelStrip();
+    showReadyOverlay();
+    loop();
+
+    // ---------- TERMINAL ----------
+    const termLog = document.getElementById("term-log");
+    const termInput = document.getElementById("term-input");
+    function runCode() {
+      const code = termInput.value.trim().toUpperCase();
+      termInput.value = "";
+      if (!code) return;
+      let reply = `> Unknown code "${code}". Try HELP.`;
+      if (code === "HELP") {
+        reply = "> Known codes: BIRTHDAY14, GIRAFFE, FOOD, DASH";
+      } else if (code === "BIRTHDAY14" || code === "LEVEL14") {
+        state.unlockedLevel = 14;
+        saveState();
+        renderLevelStrip();
+        reply = "> UNLOCKED ALL 14 LEVELS! Happy 14th Birthday bro! 🎉";
+      } else if (code === "GIRAFFE") {
+        reply = "> 🦒 Secret Giraffe Easter Egg activated! Stay tall & keep grinding.";
+      } else if (code === "FOOD") {
+        state.fuelBoost = true;
+        saveState();
+        reply = "> 🍔 Fuel Tank upgraded to 140% starting capacity!";
+      } else if (code === "DASH" || code === "GD") {
+        state.rainbowTrail = true;
+        saveState();
+        reply = "> 🌈 Rainbow Geometry Dash trail permanently equipped!";
+      }
+      termLog.textContent += `\n> ${code}\n${reply}`;
+      termLog.scrollTop = termLog.scrollHeight;
+    }
+    document.getElementById("term-send").onclick = runCode;
+    termInput.addEventListener("keydown", e => { if (e.key === "Enter") runCode(); });
+
+    // ---------- RECEIPT ----------
+    function renderReceipt() {
+      const grid = document.getElementById("food-grid");
+      const list = document.getElementById("receipt-items");
+      grid.innerHTML = "";
+      list.innerHTML = "";
+      FOODS.forEach(f => {
+        const selected = state.selectedFoods.includes(f.id);
+        const chip = document.createElement("button");
+        chip.className = "food-chip" + (selected ? " selected" : "");
+        chip.innerHTML = `<span>${f.emoji}</span><span>${f.name}</span>`;
+        chip.onclick = () => {
+          if (selected) state.selectedFoods = state.selectedFoods.filter(id => id !== f.id);
+          else state.selectedFoods.push(f.id);
+          saveState();
+          renderReceipt();
+        };
+        grid.appendChild(chip);
+        if (selected) {
+          const li = document.createElement("li");
+          li.innerHTML = `<span>${f.emoji} ${f.name}</span><span>1x</span>`;
+          list.appendChild(li);
+        }
+      });
+    }
+    document.getElementById("copy-receipt-btn").onclick = () => {
+      const items = FOODS.filter(f => state.selectedFoods.includes(f.id)).map(f => `- ${f.emoji} ${f.name}`).join("\n");
+      navigator.clipboard.writeText(`MOTO DASH LVL 14 BIRTHDAY ORDER:\n${items}\nTOTAL: $0.00 (BDAY)`).then(() => {
+        document.getElementById("copy-receipt-btn").textContent = "COPIED! ✅";
+        setTimeout(() => document.getElementById("copy-receipt-btn").textContent = "COPY RECEIPT TEXT", 1500);
+      });
+    };
+    renderReceipt();
+  </script>
+<script>
+/* MOTO DASH 14 — upgrades */
+(() => {
+  // ====== EDIT THESE THREE ======
+  const BRO_NAME = "Art";            // his name
+  const FROM_NAME = "Lisa";   // your name
+  const CARD_MESSAGE = "Happy 14th birthday, Art! I made this game just for you. Beat all 14 levels, then blow out your candles and make a wish. Love, Lisa";
+  // ==============================
+
+  document.head.insertAdjacentHTML("beforeend", `<style>
+    .toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#00f5ff,#ff2e93);color:#07070f;font-weight:900;padding:10px 18px;border-radius:999px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.5);animation:pop .3s ease}
+    @keyframes pop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+    .rain{position:fixed;top:-40px;font-size:1.7rem;z-index:98;pointer-events:none;animation:fall 3.2s linear forwards}
+    @keyframes fall{to{transform:translateY(115vh) rotate(360deg)}}
+    #candles{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;max-width:420px;margin:6px auto}
+    #candles button{font-size:1.7rem;background:none;border:none;cursor:pointer;transition:transform .12s}
+    #candles button:hover{transform:scale(1.2)}
+  </style>`);
+
+  const toast = (m) => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
+  const rain = (list = ["🎉", "🎂", "🏍️", "🍕", "⭐"]) => {
+    for (let i = 0; i < 45; i++) {
+      const s = document.createElement("span"); s.className = "rain"; s.textContent = list[i % list.length];
+      s.style.left = Math.random() * 100 + "vw"; s.style.animationDelay = Math.random() * 1.2 + "s";
+      document.body.appendChild(s); setTimeout(() => s.remove(), 4600);
+    }
+  };
+
+  // ---- 1. City skyline + twinkling stars behind the track ----
+  const SKY = [0.15, 0.32].map((f, l) => {
+    let x = 0; const b = [];
+    while (x < 1400) { const w = 46 + Math.random() * 60; b.push({ x, w, h: 50 + Math.random() * (l ? 150 : 110), s: (Math.random() * 100) | 0 }); x += w + 4 + Math.random() * 10; }
+    return { f, b, tot: x };
+  });
+  const STARS = Array.from({ length: 50 }, () => ({ x: Math.random() * W, y: Math.random() * GROUND * 0.55, p: Math.random() * 6 }));
+  function drawSkyline() {
+    const hue = (245 + currentLevel * 14) % 360;
+    STARS.forEach(s => { ctx.globalAlpha = 0.35 + 0.35 * Math.sin(Date.now() * 0.003 + s.p); ctx.fillStyle = "#fff"; ctx.fillRect(s.x, s.y, 2, 2); });
+    ctx.globalAlpha = 1;
+    SKY.forEach((L, li) => {
+      const off = -(distance * L.f) % L.tot;
+      for (let rep = 0; rep < 2; rep++) L.b.forEach(b => {
+        const x = b.x + off + rep * L.tot;
+        if (x > W || x + b.w < 0) return;
+        ctx.fillStyle = `hsl(${hue},45%,${li ? 9 : 6}%)`; ctx.fillRect(x, GROUND - b.h, b.w, b.h);
+        ctx.fillStyle = `hsla(${hue + 160},100%,65%,${li ? 0.55 : 0.3})`;
+        for (let j = 0; j * 18 + 10 < b.h - 8; j++) for (let i = 0; i * 14 + 8 < b.w - 8; i++)
+          if ((i * 7 + j * 13 + b.s) % 3 === 0) ctx.fillRect(x + 8 + i * 14, GROUND - b.h + 10 + j * 18, 5, 8);
+      });
+    });
+  }
+  const _fr = ctx.fillRect.bind(ctx);                       // draw it right after the background fill
+  ctx.fillRect = (x, y, w, h) => { _fr(x, y, w, h); if (x === 0 && y === 0 && w === W && h === H) drawSkyline(); };
+
+  // ---- 2. Better jump feel: hold to keep jumping + jump buffering ----
+  let held = false, buf = 0;
+  const _jump = jumpAction;
+  window.jumpAction = () => { if (!playing) return; const v = player.vy; _jump(); if (player.vy === v && !player.onGround) buf = 8; };
+  addEventListener("keydown", e => { if (["Space", "ArrowUp", "KeyW"].includes(e.code)) held = true; });
+  addEventListener("keyup", () => { held = false; });
+  canvas.addEventListener("pointerdown", () => { held = true; });
+  addEventListener("pointerup", () => { held = false; });
+
+  // ---- 3. Best %, achievements, birthday finale ----
+  const _crash = crash;
+  window.crash = () => {
+    state.best = state.best || {};
+    state.best[currentLevel] = Math.max(state.best[currentLevel] || 0, Math.floor(progress)); saveState();
+    _crash();
+    document.getElementById("hud-attempt").textContent += ` · BEST ${state.best[currentLevel]}%`;
+  };
+  const _win = winLevel;
+  window.winLevel = () => {
+    const first = attempt === 1;
+    _win();
+    state.best = state.best || {}; state.best[currentLevel] = 100; saveState();
+    if (first) toast("💯 FLAWLESS — first try!");
+    if (currentLevel === 14) { document.getElementById("ov-title").textContent = `🎉 HAPPY 14TH BIRTHDAY, ${BRO_NAME}!! 🎉`; rain(); }
+  };
+  let seen = 0;
+  (function tick() {
+    if (snacks === 0) seen = 0;
+    if (snacks > seen) { seen = snacks; if (snacks === 1) toast("🍔 First bite!"); if (snacks === 7) toast("🍽️ FOODIE — 7 snacks in one run!"); }
+    if (held && playing && player.onGround) _jump();
+    if (buf > 0) { buf--; if (player.onGround && playing) { buf = 0; _jump(); } }
+    requestAnimationFrame(tick);
+  })();
+
+  // ---- 4. Birthday card tab with 14 candles ----
+  const nav = document.querySelector(".nav-tabs");
+  nav.insertAdjacentHTML("beforeend", '<button class="tab-btn" data-tab="card">CARD 🎂</button>');
+  document.querySelector("main").insertAdjacentHTML("beforeend", `<section id="tab-card" class="tab-panel"><div class="card" style="text-align:center">
+    <h2>Happy 14th Birthday, ${BRO_NAME}! 🏍️</h2><p class="sub">${CARD_MESSAGE}</p>
+    <div style="font-size:3.4rem">🎂</div><div id="candles"></div>
+    <p class="sub" id="candle-hint">Make a wish, then tap every candle to blow it out!</p>
+    <button class="primary-btn" id="relight" style="max-width:260px">RELIGHT CANDLES</button>
+    <p class="sub" style="margin-top:14px">— ${FROM_NAME}</p></div></section>`);
+  const cardBtn = nav.lastElementChild;
+  cardBtn.onclick = () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    cardBtn.classList.add("active"); document.getElementById("tab-card").classList.add("active");
+  };
+  const box = document.getElementById("candles"), hint = document.getElementById("candle-hint");
+  function candles() {
+    box.innerHTML = ""; let out = 0; hint.textContent = "Make a wish, then tap every candle to blow it out!";
+    for (let i = 0; i < 14; i++) {
+      const b = document.createElement("button"); b.textContent = "🕯️";
+      b.onclick = () => { if (b.dataset.out) return; b.dataset.out = 1; b.textContent = "💨"; if (++out === 14) { hint.textContent = "Wish granted! 🎉"; rain(); } };
+      box.appendChild(b);
+    }
+  }
+  document.getElementById("relight").onclick = candles; candles();
+
+  // ---- 5. New secret terminal codes ----
+  const CODES = {
+    SISTER: `💌 ${FROM_NAME} says: you're the best brother ever. Happy birthday!`,
+    MOTO: "🏍️ Fun fact: the Ninja H2R has a supercharged engine making over 300 horsepower.",
+    PIZZA: "🍕 Pizza party unlocked. Check the RECEIPT tab!"
+  };
+  const input = document.getElementById("term-input"), log = document.getElementById("term-log");
+  const hook = () => {
+    const c = input.value.trim().toUpperCase(); if (!CODES[c]) return;
+    input.value = ""; log.textContent += `\n> ${c}\n> ${CODES[c]}`; log.scrollTop = log.scrollHeight;
+    toast("Secret code accepted ✅"); if (c === "PIZZA") rain(["🍕"]);
+  };
+  document.getElementById("term-send").addEventListener("click", hook, true);
+  input.addEventListener("keydown", e => { if (e.key === "Enter") hook(); }, true);
+  log.textContent += "\n> Psst: try SISTER, MOTO, PIZZA";
+})();
+
+</script>
+</body>
+</html>
